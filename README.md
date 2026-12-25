@@ -14,13 +14,23 @@ button, then paste.
 Transclip is free, open source and independent. YouTube is a trademark of Google LLC, which neither
 made nor endorses this extension.
 
-## Install locally
+## Install
 
-1. Run `npm ci` and `npm run build`.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked** and select this project's `dist/` folder.
-4. Pin the button: click the puzzle piece in the toolbar, then the pin beside the name.
-5. Reload any YouTube tabs that were already open.
+It is not in the Chrome Web Store yet, so you load it yourself:
+
+1. Download the file ending in `-chrome.zip` from the
+   [latest release](https://github.com/T-Berger/transclip/releases/latest) and unzip it.
+2. Move the folder to a place where it can stay. Chrome runs the extension from there.
+3. Open `chrome://extensions` and turn on **Developer mode**.
+4. Choose **Load unpacked** and select the folder.
+5. Pin the button: click the puzzle piece in the toolbar, then the pin beside the name.
+6. Reload any YouTube tabs that were already open.
+
+Chrome does not update it for you. To update, replace the files in that folder with the new ones and
+click the reload arrow on `chrome://extensions`. Your settings stay.
+
+To build it yourself, run `npm ci` and `npm run build`, then select this project's `dist/` folder in
+step 4.
 
 ## Use it
 
