@@ -1,0 +1,57 @@
+{
+  "name": "transclip",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Copies a YouTube™ video's transcript in one click: clean text, timestamps or Markdown. Free and open source.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "postinstall": "wxt prepare",
+    "dev": "wxt",
+    "watch": "wxt",
+    "build": "npm run typecheck && npm run zip",
+    "zip": "wxt zip && node scripts/verify-package.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "test": "npm run test:unit && npm run build && npm run test:e2e",
+    "test:e2e": "playwright test",
+    "check": "npm run format:check && npm run lint && npm run test:unit && npm run build",
+    "check:all": "npm run check && npm run test:e2e",
+    "test:unit": "vitest run tests",
+    "check:live": "node --experimental-strip-types scripts/live-youtube.ts"
+  },
+  "dependencies": {
+    "@wxt-dev/storage": "^1.4.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@wxt-dev/module-react": "^1.2.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fflate": "^0.8.4",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "web-ext": "^10.10.0",
+    "wxt": "^0.21.5"
+  }
+}

@@ -1,0 +1,47 @@
+name: Report a problem
+description: A transcript was not copied, or came out wrong
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out anything private, such as your account name.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - No transcript appeared
+        - Nothing was copied
+        - The copied text is wrong or incomplete
+        - A language does not work
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the video or page
+      placeholder: https://www.youtube.com/watch?v=…
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you see, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Extension and Chrome version
+      description: Shown on chrome://extensions and chrome://version
+    validations:
+      required: true
+  - type: dropdown
+    id: signed-in
+    attributes:
+      label: Were you signed in to YouTube?
+      options:
+        - 'Yes'
+        - 'No'
+  - type: input
+    id: language
+    attributes:
+      label: Subtitle language

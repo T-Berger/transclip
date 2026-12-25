@@ -1,0 +1,7 @@
+.output/
+dist/
+.wxt/
+test-results/
+playwright-report/
+coverage/
+package-lock.json

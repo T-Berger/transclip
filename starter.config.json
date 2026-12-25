@@ -1,0 +1,8 @@
+{
+  "slug": "transclip",
+  "name": "Transclip",
+  "title": "Transclip: copy transcripts from YouTube",
+  "description": "Copies a YouTube™ video's transcript in one click: clean text, timestamps or Markdown. Free and open source.",
+  "modules": ["popup", "content", "storage", "ci"],
+  "site": "https://www.youtube.com"
+}

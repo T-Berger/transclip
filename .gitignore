@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.output/
+.wxt/
+test-results/
+playwright-report/
+coverage/
+*.local
+*.tsbuildinfo
+.DS_Store
+__pycache__/
+.env
+.env.*
+!.env.example
