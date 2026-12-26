@@ -1,32 +1,71 @@
-# Privacy and permissions
+# Transclipped privacy and permissions
 
-Transclip has no account, analytics, advertising or server of its own.
+Updated 26 December 2026
 
-## Page access
+**Check the name in Chrome’s extension settings.** Two builds use version 0.1.0.
+The [earlier GitHub release](https://github.com/T-Berger/transclip/releases/tag/v0.1.0)
+is called **Transclip**. The rest of this page describes the full **Transclipped** build with
+the copy button at the bottom of the popup. The separate formatter for user-supplied captions
+is outside the scope of this policy.
 
-It runs only on `https://www.youtube.com` and does nothing there until you open the popup. Its only
-other permission is `storage`.
+## If you use Transclip
 
-## What is sent
+The earlier release copies automatically on opening, on a successful retry **and when you
+change the format or successfully load a different language**. It stores format and language
+preferences locally. Subtitles can stay in tab memory after navigating within YouTube until
+you request another video’s transcript or close or reload the tab. Transcript and watch-page
+requests omit cookies but use browser defaults for redirects and referrers, so requests can
+follow redirects and may include information about the referring page.
 
-When you open the popup on a video, or choose a language, it sends YouTube the ID of that video, the
-language and the version of the YouTube page. These requests carry no cookies, so they are not tied
-to your YouTube account. As with any request, YouTube can see your IP address. Nothing is sent to
-anyone else.
+## Transclipped
 
-## The clipboard
+Transclipped copies available subtitles from the video you open on desktop YouTube. It has no
+account system, analytics, advertising or developer-operated server.
 
-Opening the popup on a video with subtitles replaces what is on your clipboard. The extension never
-reads the clipboard.
+## Page access and network requests
 
-## What stays on the device
+The content script runs only in the top-level page at `https://www.youtube.com/*`. It waits for
+the extension popup before requesting subtitles. It uses the current video ID, title, caption
+languages, page language and YouTube web client version to request and format your transcript.
 
-The format and language you chose last. Subtitles are kept in the open tab only, until you go to
-another video or close it. Removing the extension deletes everything.
+Opening the popup, choosing **Try again** after a loading error or selecting a language can send
+the video ID, language and client version to YouTube’s internal transcript endpoint.
+If the current video's metadata is missing, Transclipped may also request its watch
+page using the video ID. If a saved language is unavailable, it may try the spoken language.
 
-## Chrome Web Store rules
+These requests use HTTPS, omit cookies and the referring page URL, and reject redirects.
+YouTube still receives your IP address and normal network information and may be able to
+associate requests with you. See [Google’s privacy policy](https://policies.google.com/privacy).
+The extension sends no data to the developer or other services.
 
-Transclip's use of the information described here follows the
+## Clipboard and storage
+
+**Opening the popup or choosing Try again automatically replaces your clipboard on success.**
+Choosing another format or language previews the result without changing your clipboard.
+Copying that preview, a chapter or a paragraph replaces the clipboard again. If you have
+selected Markdown, copied text can include the video title and a link to the video.
+Transclipped writes plain text and never reads your clipboard. Your operating system,
+clipboard history or clipboard sync may keep copies independently. Clear those separately
+if needed.
+
+The `storage` permission saves only your preferred format and language in your local Chrome
+profile. Those settings are shared with incognito windows if you enable the extension there.
+The extension does not save transcripts or video history to Chrome storage. It holds subtitles
+and video details in tab memory to avoid repeating requests for the same video. It clears that
+cache when you leave the video. The popup holds the displayed copy until you close it.
+
+Removing Transclipped deletes its extension settings. It does not clear the system clipboard,
+browser history or data YouTube may retain.
+
+## Limited Use
+
+Transclipped’s use of the information described here follows the
 [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use),
-including the Limited Use requirements. It is used only for the features above. It is never sold, used
-for advertising or read by people.
+including the Limited Use requirements. The extension uses this information only to display and
+copy the requested subtitles and remember your choices. The developer does not sell it, use it
+for advertising or read it.
+
+## Privacy questions
+
+For general questions, use the [project issue tracker](https://github.com/T-Berger/transclip/issues).
+Issues are public. Keep transcripts, clipboard contents, private links and credentials out of reports.
